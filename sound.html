@@ -63,6 +63,19 @@ html,body{height:100%}#app{height:100%;display:flex;flex-direction:column;overfl
 .screen button{margin-top:8px;padding:6px;font-size:24px}.verdict{font-size:44px;margin:4px 0;align-self:flex-start}
 .brand{display:flex;align-items:center;justify-content:space-between}.brand svg{width:66px}
 .brand h1{color:#f25c62}
+.bar{justify-content:flex-start;align-items:center;gap:10px}#clock,#vibe{margin-right:auto}
+.bar button{background:none;border:0;line-height:0;padding:4px}
+.id{background-size:cover;background-position:center}.id>div{flex:1;min-width:0}
+.id b.hd{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#fff;padding:1px 4px}.id b.pass{background:#6b1f2a}.id b.lic{background:#24428f}
+.id b.hd .holo{white-space:nowrap;font-size:16px;color:#000}.id b.dud{font-size:23px}
+.mrz{display:block;font-size:15px;letter-spacing:2px;white-space:nowrap;overflow:hidden;background:#fff9}
+.id.id{background-size:42px 28px;background-position:right 5px bottom 5px;background-repeat:no-repeat}.mrz{margin-right:48px}
+.result{display:flex;align-items:center;gap:8px}.result>div:first-child{flex:1}.result .verdict{align-self:center;flex:none}
+.result h2{flex:1}.result .verdict{font-size:34px;margin:0;padding:0 8px}
+.rain{animation:fall 1.1s linear infinite}@keyframes fall{from{transform:translate(0,0)}to{transform:translate(0,235px)}}
+.brand svg{overflow:visible}.glint{opacity:0;transform-box:fill-box;transform-origin:center;animation:glint 10s infinite}
+@keyframes glint{0%,8%,100%{opacity:0;transform:scale(.4)}4%{opacity:.7;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.glint{animation:none}}
 </style>
 </head>
 <body>
@@ -75,7 +88,7 @@ const NEWS=['Quiet start. Check ID: everyone must be 18 or over, with a card tha
 'Students have been borrowing each other’s cards. The photo must match the face.',
 'Management wants standards. No tracksuits, sliders, football shirts or fancy dress.',
 'Student night. It’ll be heaving. Knock back anyone steaming drunk or kicking off. Hit “Have a chat” if unsure.',
-'Fakes are doing the rounds. They’re pink, say CYMRO and have no shiny hologram.',
+'Fakes are doing the rounds. They’re pink, misspell the country and have no shiny hologram.',
 'The big one. Some people are barred. Check the list in your rulebook.',
 'Last shift. Everything counts.'];
 const FIRST=['Rhys','Cerys','Dylan','Megan','Iestyn','Ffion','Gareth','Seren','Osian','Carys','Tomos','Bethan','Kyle','Jade'];
@@ -139,6 +152,24 @@ let events=[],ev,bag=[];try{bag=JSON.parse(localStorage.getItem('ub-bag'))||[]}c
 function encounter(){if(!bag.length)bag=EVENTS.map((_,k)=>k).sort(()=>Math.random()-.5);ev=EVENTS[bag.pop()];try{localStorage.setItem('ub-bag',JSON.stringify(bag))}catch(e){}
  sfx.chat();popup(`<div class="slip"><h2>Hang on</h2><p>${ev[0]}</p></div>`+(Math.random()<.5?[1,2]:[2,1]).map(n=>`<button onclick="choose(${n})">${ev[n][0]}</button>`).join(''))}
 function choose(n){const [,v,out]=ev[n];vibe=Math.max(0,Math.min(100,vibe+v));popup(`<div class="slip"><p>${out}</p><p>Club vibe ${v>0?'+':''}${v}%</p></div><button onclick="shut()">Back to the door</button>`)}
+const NATS=[['CYMRU','CYMRO'],['ENGLAND','ENGLAMD'],['SCOTLAND','SCOTLUND'],['IRELAND','IRELANND'],['NORTHERN IRELAND','NORTHEN IRELAND'],['FRANCE','FRANSE'],['SPAIN','SPIAN'],['GERMANY','GERMNAY'],['ITALY','ITLAY']];
+const nation=()=>{const r=Math.random();return NATS[r<.6?0:r<.93?1+(Math.random()*4|0):5+(Math.random()*4|0)]};
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const bands=(a,b,c)=>R(0,0,20,40,a)+R(20,0,20,40,b)+R(40,0,20,40,c);
+const FLAGS=[R(0,0,60,20,'#fff')+R(0,20,60,20,'#00843d')+'<g fill="#c8102e"><path d="M27 20L29 3L47 5L42 8L47 12L40 12L43 18L35 17L34 22Z"/><path d="M5 12L11 9L13 4L16 9L20 7L19 11Q24 13 25 19Q34 16 43 21Q47 28 40 30Q30 33 22 29Q16 24 19 17Q17 14 14 15L8 18L11 14Z"/><path d="M22 24L13 23L8 26L12 26L9 30L14 28L23 30ZM24 28L21 35L16 38H25L29 31ZM34 29L33 36L29 38H37L40 30ZM40 27L47 33L45 38H53L50 35L51 31L43 22Z"/><path d="M52 5L59 10L52 12Z"/></g><path fill="none" stroke="#c8102e" stroke-width="3" d="M42 24Q56 25 52 16Q49 10 55 9"/><circle cx="13" cy="11" r="1" fill="#fff"/>',
+ R(0,0,60,40,'#fff')+R(25,0,10,40,'#ce1124')+R(0,15,60,10,'#ce1124'),
+ R(0,0,60,40,'#005eb8')+'<path stroke="#fff" stroke-width="7" d="M0 0l60 40M60 0L0 40"/>',
+ bands('#169b62','#fff','#ff883e'),
+ R(0,0,60,40,'#2f7f86')+'<path fill="#9fd3c7" stroke="#1d4e55" d="M28 8h8l4 7-4 7h-8l-4-7zM40 15h8l4 7-4 7h-8l-4-7zM28 22h8l4 7-4 7h-8l-4-7z"/>',
+ bands('#0055a4','#fff','#ef4135'),
+ R(0,0,60,40,'#aa151b')+R(0,10,60,20,'#f1bf00'),
+ R(0,0,60,14,'#111')+R(0,13,60,14,'#dd0000')+R(0,26,60,14,'#ffce00'),
+ bands('#009246','#fff','#ce2b37')];
+const flag=n=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" preserveAspectRatio="none">${FLAGS[n]}</svg>`;
+let vipSeen=0;
+let rain=false;
+const wet=k=>rain&&k%5<2;
+const drops=()=>`<g class="rain"><path stroke="#cfe4ff" stroke-width=".8" opacity=".3" d="${many(55,k=>[0,-235].map(o=>`M${(k*53)%410} ${-45+(k*37)%235+o}l-4 11`).join(''))}"/></g>`;
 const face=()=>({s:pick(SKIN),h:pick(HAIR),st:pick([0,1,2,3]),g:Math.random()<.25,w:pick([24,28,32])});
 function head(f){const x=50-f.w/2;return `<rect x="${x}" y="14" width="${f.w}" height="32" fill="${f.s}"/>
 ${[`<path d="M${x-2} 10h${f.w+4}v10H${x-2}z"/>`,`<path d="M${x-6} 10h${f.w+12}v44h-8V20H${x+2}v34h-8z"/>`,`<path d="M42 2h16v8h${f.w/2-6}v8H${x}v-8h${f.w/2-8}z"/>`,''][f.st].replace('<path',`<path fill="${f.h}"`)}
@@ -157,10 +188,10 @@ const d2s=d=>d.toLocaleDateString('en-GB');
 const today=()=>new Date(2026,9,5+day);
 function make(){
  const f=face(),name=pick(FIRST)+' '+pick(LAST),t=today();
- const o={f,name,photo:f,dob:new Date(2026-19-(Math.random()*14|0),Math.random()*12|0,1+(Math.random()*27|0)),exp:new Date(2027+(Math.random()*4|0),3,12),fit:pick(FINE),mood:'ok',say:pick(OK),bad:null};
+ const o={f,name,photo:f,dob:new Date(2026-19-(Math.random()*14|0),Math.random()*12|0,1+(Math.random()*27|0)),exp:new Date(2027+(Math.random()*4|0),3,12),fit:pick(FINE),mood:'ok',nat:nation(),doc:pick(['Driving licence','Passport']),say:pick(OK),bad:null};
  if(BANNED.includes(name)&&day>=5)o.bad='Barred: '+name;
  else if(BANNED.includes(name))o.name=name.split(' ')[0]+' Hopkins';
- if(!o.bad&&Math.random()<.05){o.vip=pick(['#ff8c1a','#35d04a','#ffe226']);o.fit=['suit','smart suit and coloured sunglasses','#0b0b0d'];o.say='Orite shagger, don’t you recognise me? I’m in Boys at Heart.';o.name={'#35d04a':'Cameron Jenkins','#ff8c1a':'Joel Giuffrida','#ffe226':'Sam Martin'}[o.vip];o.f=o.photo={...f,h:'#6b3a1e',st:pick([0,1,2]),g:false};o.dob=new Date(1994,0,1+(Math.random()*730|0));return o}
+ if(!o.bad&&Math.random()<(vipSeen?.004:.04)){o.vip=pick(['#ff8c1a','#35d04a','#ffe226']);o.fit=['suit','smart suit and coloured sunglasses','#0b0b0d'];o.say='Orite shagger, don’t you recognise me? I’m in Boys at Heart.';o.name={'#35d04a':'Cameron Jenkins','#ff8c1a':'Joel Giuffrida','#ffe226':'Sam Martin'}[o.vip];o.f=o.photo={...f,h:'#6b3a1e',st:0,g:false};o.nat=NATS[0];o.dob=new Date(1994,0,1+(Math.random()*730|0));return o}
  if(!o.bad&&Math.random()<.5){
   const opts=['age','expired','noid','bottle','cone','chips','sick','bribe','mask'];
   if(day>0)opts.push('photo','photo');if(day>1)opts.push('fit','fit','fit');if(day>2)opts.push('drunk','angry','drunk');if(day>3)opts.push('fake','fake');if(day>4)opts.push('ban','ban');
@@ -173,7 +204,7 @@ function make(){
   if(k=='fit'){o.fit=pick(BADFIT);if(o.fit[0]=='footy'&&Math.random()<.2){o.fit=['swans','Swansea City shirt and jeans','#fff'];o.say='Up the Swans! Surely this one’s allowed?'}o.bad='Dress code: '+o.fit[1]}
   if(k=='drunk'){o.mood='drunk';o.say=pick(DRUNK);o.bad='Steaming drunk'}
   if(k=='angry'){o.mood='angry';o.say=pick(ANGRY);o.bad='Kicking off'}
-  if(k=='fake'){o.fake=1;o.bad='Fake ID (CYMRO)'}
+  if(k=='fake'){o.fake=1;o.bad='Fake ID ('+o.nat[1]+')'}
   if(k=='ban'){o.name=pick(BANNED);o.bad='Barred: '+o.name}
  }
  return o;
@@ -186,13 +217,14 @@ const sfx={in(){thud();tone(523,.1,'square',.08,523,.12);tone(784,.18,'square',.
 function music(){clearInterval(beat);const [ms,line]=[[235,'K.K.KBKB'],[235,'K.KBK.KB'],[240,'K..BK.B.'],[225,'KBK.K.KB'],[190,'K..K..B.K.B..B..'],[220,'KBKBKBKB'],[290,'K...B...']][day];beats=0;beat=setInterval(()=>{const s=beats++;
  const n=line[s%line.length];if(n=='K')tone(90,.2,'sine',.25,45);if(n=='B')tone(55,.18,'triangle',.18);
  if(gulls&&s%18==0)squawk()},ms)}
-function mute(b){muted=!muted;b.textContent='Sound: '+(muted?'off':'on')}
+const icon=()=>`<svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path fill="#fff" stroke="none" d="M1 6h4l6-5v16l-6-5H1z"/><path d="${muted?'M14 6l6 6M20 6l-6 6':'M14 6q3 3 0 6M17 3q5 6 0 12'}"/></svg>`;
+function mute(b){muted=!muted;b.innerHTML=icon();b.setAttribute('aria-label',muted?'Turn sound on':'Turn sound off')}
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}}
 const box=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
 const many=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join('');
 const words=(x,y,t,c,s=13)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-family="Jersey 10,monospace" font-size="${s}">${t}</text>`;
 const spot=k=>`translate(${108+k*20}px,150px)`;
-function mini(q,k){const c=q.fit[2];return `<g id="m${k}" style="transform:${spot(k)}"><g class="${['bob','sway2','hop','bob','sway2'][k%5]}" style="animation-delay:-${(Math.random()*4).toFixed(1)}s">${k%3==1?box(13,6,3,11,q.f.s):''}${k%4==2?box(14,14,4,6,'#bfe8ff'):''}${box(2,10,12,17,c)}${box(3,27,4,10,q.fit[0]=='dino'?c:q.vip?'#0b0b0d':'#1d222c')}${box(9,27,4,10,q.fit[0]=='dino'?c:q.vip?'#0b0b0d':'#1d222c')}${box(3,0,10,10,q.f.s)}${box(2,-2,12,4,q.f.h)}</g></g>`}
+function mini(q,k){const c=q.fit[2];return `<g id="m${k}" style="transform:${spot(k)}"><g class="${['bob','sway2','hop','bob','sway2'][k%5]}" style="animation-delay:-${(Math.random()*4).toFixed(1)}s">${k%3==1?box(13,6,3,11,q.f.s):''}${k%4==2?box(14,14,4,6,'#bfe8ff'):''}${box(2,10,12,17,c)}${box(3,27,4,10,q.fit[0]=='dino'?c:q.vip?'#0b0b0d':'#1d222c')}${box(9,27,4,10,q.fit[0]=='dino'?c:q.vip?'#0b0b0d':'#1d222c')}${box(3,0,10,10,q.f.s)}${box(2,-2,12,4,q.f.h)}${wet(k)?`<path fill="${['#c8102e','#005eb8','#111','#f2b705'][k%4]}" d="M-3 -2Q8 -15 19 -2z"/>${box(14,-3,1.5,19,'#ddd')}`:''}</g></g>`}
 let gulls=false;
 function sky(){const d=Math.max(1-left/(SIZE[day]*16),i/SIZE[day]),t=Math.max(0,Math.min(1,(d-.45)/.5));
  const mix=(a,b,n)=>`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*n))})`;
@@ -215,19 +247,19 @@ function street(){
  +queue.map(mini).join('')
  +many(15,k=>box(104+k*20,172,2,15,'#c5cbd1'))+box(102,172,286,2,'#c5cbd1')
  +'<rect id="shade" y="8" width="400" height="182" fill="#080c2a" opacity=".45"/>'
- +`<g id="gulls" style="opacity:0">${many(5,k=>`<g class="fly" style="animation-delay:-${k*1.7}s;animation-duration:${7+k}s"><path class="flap" d="M0 ${-34+k*11}q6-7 11 0q5-7 11 0" fill="none" stroke="#fff" stroke-width="2.5"/></g>`)}</g>`;
+ +`<g id="gulls" style="opacity:0">${many(5,k=>`<g class="fly" style="animation-delay:-${k*1.7}s;animation-duration:${7+k}s"><path class="flap" d="M0 ${-34+k*11}q6-7 11 0q5-7 11 0" fill="none" stroke="#fff" stroke-width="2.5"/></g>`)}</g>`+(rain?drops():'');
 }
 function line(){queue.forEach((q,k)=>{if(k>=i){const m=$('#m'+k);m.style.transform=k==i?'translate(42px,128px)':spot(k-i-1)}})}
 function leave(k,ok){const m=$('#m'+k);m.style.transform=ok?'translate(42px,108px)':'translate(-30px,152px)';m.style.opacity=0}
 function show(html){clearInterval(timer);clearInterval(beat);modal.style.display='none';app.innerHTML=`<div class="screen">${html}</div>`;scrollTo(0,0)}
 function hero(){queue=Array.from({length:10},make);return `<svg id="street" viewBox="14 -40 320 230" role="img" aria-label="Sin City at night">${street()}</svg>`}
-function home(){day=0;vibe=60;sound=0;show(`${hero()}<div class="brand"><h1>Un/<span style="color:#7fd05a">Sound</span><br>Bounce</h1><svg viewBox="0 0 40 48" role="img" aria-label="Velvet rope barrier"><path fill="none" stroke="#e6dfcc" stroke-width="5" d="M8 12Q20 32 32 12"/><path fill="#f25c62" d="M6 10h4v32H6zM30 10h4v32h-4zM2 42h12v4H2zM26 42h12v4H26z"/><circle cx="8" cy="8" r="4" fill="#f25c62"/><circle cx="32" cy="8" r="4" fill="#f25c62"/></svg></div><p>You’re on the door at Sin City, Swansea. Seven nights. Let the right crowd in.</p><div class="slip">Check the card, the clothes and the behaviour. Then stamp them in or knock them back. Let in the wrong people and the vibe dies. Turn away too many and the place is dead.</div><button onclick="brief()">Start your shift</button>`)}
-function brief(){show(`${hero()}<h2>${DAYS[day]} ${d2s(today())}</h2><p>${day==3||day==5?'One of the busiest nights of the week.':'Vibe: '+vibe+'%'}</p><div class="slip">Big G says: ${NEWS[day]}</div><p>${SIZE[day]} in the queue. Doors shut at 3am.</p><button onclick="start()">Open the doors</button>`)}
+function home(){rain=false;vipSeen=0;day=0;vibe=60;sound=0;show(`${hero()}<div class="brand"><h1>Un/<span style="color:#7fd05a">Sound</span><br>Bounce</h1><svg viewBox="0 0 40 48" role="img" aria-label="Velvet rope barrier"><path fill="none" stroke="#e6dfcc" stroke-width="5" d="M8 12Q20 32 32 12"/><path fill="#f25c62" d="M6 10h4v32H6zM30 10h4v32h-4zM2 42h12v4H2zM26 42h12v4H26z"/><circle cx="8" cy="8" r="4" fill="#f25c62"/><circle cx="32" cy="8" r="4" fill="#f25c62"/><path class="glint" fill="#fff" d="M34 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg></div><p>You’re on the door at Sin City, Swansea. Seven nights. Let the right crowd in.</p><div class="slip">Check the card, the clothes and the behaviour. Then stamp them in or knock them back. Let in the wrong people and the vibe dies. Turn away too many and the place is dead.</div><button onclick="brief()">Start your shift</button>`)}
+function brief(){rain=Math.random()<2/7;show(`${hero()}<h2>${DAYS[day]}</h2><p>${day==3||day==5?'One of the busiest nights of the week.':'Vibe: '+vibe+'%'}</p><div class="slip">Big G says: ${NEWS[day]}</div><p>${SIZE[day]} in the queue. Doors shut at 3am.</p><button onclick="start()">Open the doors</button>`)}
 const lineup=()=>{const q=[];while(q.length<SIZE[day]){const o=make();if(!o.prop||o.prop=='sick'||o.prop=='bribe'||!q.some(x=>x.prop==o.prop))if(!(o.vip&&q.some(x=>x.vip)))q.push(o)}return q};
 function start(){
- initAudio();events=[2,SIZE[day]-2];do queue=lineup();while(queue.filter(x=>!x.bad).length<3);i=0;paused=false;
+ initAudio();events=[2,SIZE[day]-2];do queue=lineup();while(queue.filter(x=>!x.bad).length<3);if(queue.some(x=>x.vip))vipSeen++;i=0;paused=false;
  stats={in:0,wrongIn:0,wrongOut:0,log:[]};left=SIZE[day]*16;
- app.innerHTML=`<div class="bar"><span>${DAYS[day]} ${d2s(today())}</span><span id="clock"></span><span id="count"></span><button onclick="mute(this)">Sound: ${muted?'off':'on'}</button></div>
+ app.innerHTML=`<div class="bar"><span>${DAYS[day]}</span><span id="clock"></span><span id="vibe" aria-live="polite"></span><span id="count"></span><button onclick="mute(this)" aria-label="${muted?'Turn sound on':'Turn sound off'}">${icon()}</button></div>
  <svg id="street" viewBox="0 -45 400 235" role="img" aria-label="Sin City frontage with the queue outside">${street()}</svg>
  <div class="window"><div class="queue" id="q"></div><div id="who"></div></div>
  <div class="say" id="say" aria-live="polite"></div>
@@ -236,26 +268,29 @@ function start(){
 }
 function tick(){const m=Math.round((1-left/(SIZE[day]*16))*300),h=(22+(m/60|0))%24;$('#clock').textContent=String(h).padStart(2,'0')+':'+String(m%60).padStart(2,'0');sky()}
 function next(){
- p=queue[i];$('#go').textContent=p.vip?'★ FAST TRACK':'LET IN';line();sky();if(sfx[p.mood])sfx[p.mood]();$('#count').textContent='Inside: '+stats.in;$('#q').textContent='Queue: '+(queue.length-i-1);
- $('#who').innerHTML=`<svg id="punter" class="${p.mood=='drunk'?'sway':''}" viewBox="0 0 100 180" role="img" aria-label="Punter wearing ${p.fit[1]}. ${p.prop?EXTRA[p.prop][1]:''}">${body(p.fit,p.f)}${p.mood=='angry'?'<path stroke="#e33" stroke-width="4" d="M39 19l9 5M61 19l-9 5M76 8l12-6M78 18h14"/>':''}${PROP[p.prop]||''}${p.vip?`<path fill="#fff" d="M43 48h14l-7 22z"/><path fill="${p.vip}" stroke="#000" stroke-width=".7" d="M48 50h4l1 16-3 4-3-4z"/><path fill="${p.vip}" stroke="#000" stroke-width="1.5" d="M37 23h12v10H37zM51 23h12v10H51z"/><path stroke="#000" stroke-width="2" d="M49 26h2"/>`:''}</svg>`;
+ p=queue[i];showVibe();$('#go').textContent=p.vip?'★ FAST TRACK':'LET IN';line();sky();if(sfx[p.mood])sfx[p.mood]();$('#count').textContent='Inside: '+stats.in;$('#q').textContent='Queue: '+(queue.length-i-1);
+ $('#who').innerHTML=`<svg id="punter" class="${p.mood=='drunk'?'sway':''}" viewBox="0 0 100 180" role="img" aria-label="Punter wearing ${p.fit[1]}. ${p.prop?EXTRA[p.prop][1]:''}">${body(p.fit,p.f)}${p.mood=='angry'?'<path stroke="#e33" stroke-width="4" d="M39 19l9 5M61 19l-9 5M76 8l12-6M78 18h14"/>':''}${PROP[p.prop]||''}${wet(i)?`<path stroke="#ddd" stroke-width="2" d="M82 8v95"/><path fill="${['#c8102e','#005eb8','#111','#f2b705'][i%4]}" stroke="#000" d="M8 11Q50 -14 92 11z"/>`:''}${p.vip?`<path fill="#fff" d="M43 48h14l-7 22z"/><path fill="${p.vip}" stroke="#000" stroke-width=".7" d="M48 50h4l1 16-3 4-3-4z"/><path fill="${p.vip}" stroke="#000" stroke-width="1.5" d="M37 23h12v10H37zM51 23h12v10H51z"/><path stroke="#000" stroke-width="2" d="M49 26h2"/>`:''}</svg>`;
  $('#say').textContent='“'+p.say+'”';if(events.includes(i))encounter();
  $('#id').className='id'+(p.fake?' fake':'');
- $('#id').innerHTML=p.noid?'<p>No card handed over.</p>':`<svg viewBox="20 0 60 62">${head(p.photo)}<path fill="#444" d="M28 50h44v12H28z"/></svg><div>${p.fake?'<b class="dud">CYMRO proof of age</b><small>Novelty card. No hologram.</small><br>':'<b>CYMRU proof of age <i class="holo">★ CYMRU</i></b>'}${p.name}<br>Born ${d2s(p.dob)}<br>Expires ${d2s(p.exp)}</div>`;
+ $('#id').style.backgroundImage=p.noid?'':`url("data:image/svg+xml,${encodeURIComponent(flag(NATS.indexOf(p.nat)))}")`;
+ $('#id').innerHTML=p.noid?'<p>No card handed over.</p>':`<svg viewBox="20 0 60 62">${head(p.photo)}<path fill="#444" d="M28 50h44v12H28z"/></svg><div>${p.fake?`<b class="dud">${p.doc} / ${p.nat[1]}</b><small>Novelty card. No hologram.</small><br>`:`<b class="hd" style="background:${['#c8102e','#ce1124','#005eb8','#169b62','#2f7f86','#0055a4','#aa151b','#111','#009246'][NATS.indexOf(p.nat)]}"><span>${p.doc} / ${p.nat[0]}</span><i class="holo">★ GENUINE</i></b>`}${p.name}<br>Born ${d2s(p.dob)}<br>Expires ${d2s(p.exp)}${p.doc=='Passport'?`<span class="mrz">P&lt;${p.name.toUpperCase().replace(' ','&lt;&lt;')}&lt;&lt;&lt;&lt;</span>`:''}</div>`;
 }
 const CHAT={ok:['“Had a Joe’s ice cream earlier. In December. No regrets.”','“Been on a double shift. I’ve earned this dance.”','“It’s my mate’s birthday. She’s already lost a shoe.”','“Came in from Mumbles. The bus took forever.”','“Swans played lush today, fair play.” They look you right in the eye.','“You alright? Long night for you, is it?”','“I’m only out for one.” They say it calmly, knowing it’s a lie.','“Nan says I’ve got to be home by three.”','“Who’s on the decks tonight, then?”','“Just had chips and curry sauce. Buzzing.”','“It’s proper nippy out here. Cheers for checking, drive.”','“I’ve got work at eight. Don’t tell me off.”','They count your questions on their fingers and answer each one. “Sorted?”','“Love the jacket. Very official.”'],
 drunk:['“I’m shhober as a… as a thing.” They miss the railing.','“What day is it? Don’t tell me. July.”','They try to show you their ID and hand you a kebab voucher.','“You’re my besht mate, you are.”','“Walk in a straight line? Which one?”','“I had one. One of each.” Hic.'],
 angry:['“Got a problem, mun?” They step right into your face.','“I’ve been stood here ages. Move!”','They kick the barrier. “Stupid club anyway.”','“I’ll remember your face, butt.”','“Touch me and see what happens!”','“My cousin knows the owner. You’re finished.”']};
 const deck={};
 function chat(){sfx.chat();const m=p.mood;if(!deck[m]||!deck[m].length)deck[m]=[...CHAT[m]].sort(()=>Math.random()-.5);$('#say').textContent=deck[m].pop()}
-function popup(html){paused=true;modal.innerHTML=`<div>${html}</div>`;modal.style.display='grid'}
+function showVibe(){const e=$('#vibe');if(e){e.textContent='Vibe: '+vibe+'%';e.style.color=vibe>=60?'#8fce7c':vibe>=35?'#ffd36b':'#ee6a5f'}}
+function popup(html){paused=true;showVibe();modal.innerHTML=`<div>${html}</div>`;modal.style.display='grid'}
 function shut(){paused=false;modal.style.display='none'}
-function rules(){const r=['18 or over, born on or before '+d2s(new Date(2008,9,5+day)),'ID in date','Photo matches face','No tracksuits, sliders, football shirts or fancy dress','Nobody drunk or aggressive','Real cards are cream with a shiny hologram. Fakes are pink, say CYMRO and have none','Barred: '+BANNED.join(', ')];
+function rules(){const r=['18 or over, born on or before '+d2s(new Date(2008,9,5+day)),'ID in date (today is '+d2s(today())+')','Photo matches face','No tracksuits, sliders, football shirts or fancy dress','Nobody drunk or aggressive','Real cards have a shiny GENUINE hologram. Fakes are pink, misspell the country and have none','Barred: '+BANNED.join(', ')];
  const n=[2,3,4,5,6,7,7][day];popup(`<div class="slip"><h2>Rulebook</h2><ul>${r.slice(0,n).concat('No outside drink, food, street furniture or wildlife','Nobody who’s ill','No animal masks','Boys at Heart (smart suit with orange, green or yellow shades): fast track them','Never take a bribe').map(x=>`<li>${x}</li>`).join('')}</ul></div><button onclick="shut()">Back to the door</button>`)}
 function judge(ok){
  let msg='';sfx[ok?'in':'no']();leave(i,ok);
  if(ok){stats.in++;if(p.bad){stats.wrongIn++;msg='You let in someone you shouldn’t have. '+p.bad+'.'}}
  else if(!p.bad){stats.wrongOut++;msg='You knocked back a sound punter. Nothing was wrong.'}
  if(msg)stats.log.push(p.name+': '+msg);
+ if(!p.vip)vibe=Math.max(0,Math.min(100,vibe+(msg?(ok?-4:-3):1)));
  i++;const done=i>=queue.length;
  if(p.vip){vibe=Math.max(0,Math.min(100,vibe+(ok?10:-15)));ok?sfx.good():sfx.warn();popup(`<div class="slip"><h2>${ok?'★ Showbiz royalty ★':'Big G is livid'}</h2><p>${ok?'Red carpet out, rope lifted, queue screaming. Big G carries their coats himself. Club vibe +10%':'You knocked back Boys at Heart! Club vibe -15%'}</p></div><button onclick="shut();${done?'end()':'next()'}">Carry on</button>`);return}
  if(msg)sfx.warn();
@@ -270,10 +305,10 @@ function end(){
  if(stats.wrongIn+stats.wrongOut>allow+1&&!why.length)why.push('Too many bad calls at the door.');
  const ok=!why.length;if(ok)sound++;
  sfx[ok?'good':'bad']();
- vibe=Math.max(0,Math.min(100,vibe+(ok?10:-15)-stats.wrongIn*3));
- show(`${hero()}<h2>${DAYS[day]} is done</h2><div class="verdict" style="color:${ok?'#8fce7c':'#ee6a5f'}">${ok?'SOUND':'UNSOUND'}</div>
+ vibe=Math.max(0,Math.min(100,vibe+(ok?10:-15)));
+ show(`${hero()}<div class="result"><h2>${DAYS[day]} is done</h2><div class="verdict" style="color:${ok?'#8fce7c':'#ee6a5f'}">${ok?'SOUND':'UNSOUND'}</div></div>
  <p>${ok?'Tidy work. Right crowd, right numbers.':why.join(' ')}</p>
- <p>Let in: ${stats.in} (the right number was ${good})<br>Wrongly let in: ${stats.wrongIn}<br>Wrongly knocked back: ${stats.wrongOut}<br>Club vibe: ${vibe}%</p>
+ <p>Let in: ${stats.in}<br>Wrongly let in: ${stats.wrongIn}<br>Wrongly knocked back: ${stats.wrongOut}<br>Club vibe: ${vibe}%</p>
  ${stats.log.length?`<div class="slip">${stats.log.join('<br><br>')}</div>`:''}
  <button onclick="${day<6&&vibe>0?'day++;brief()':'finale()'}">${day<6&&vibe>0?'Next night':'See how your week went'}</button>`);
 }
