@@ -48,6 +48,19 @@ button:focus-visible{outline:3px solid #fff}
 #modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:18px;overflow:auto}
 #modal>div{max-width:390px;width:100%}#modal button{width:100%;margin-top:10px}
 .verdict{display:inline-block;font:60px 'Jersey 10',monospace;border:6px double;padding:0 14px;transform:rotate(-6deg);margin:14px 0}
+/* one-screen fit */
+html,body{height:100%}#app{height:100%;display:flex;flex-direction:column;overflow-y:auto}#app>*{flex-shrink:0}
+#street{height:min(27vh,250px);height:min(27dvh,250px);background:#101630}
+.bar{padding:3px 8px}
+#app>.window{flex:1 1 0;height:auto;min-height:80px;border-bottom-width:4px}#punter{height:96%}
+.say{padding:3px 10px;min-height:44px;font-size:21px;line-height:1.05}
+.desk{padding:6px 8px}.desk .row{margin-top:6px}.desk button{padding:5px}
+.id{min-height:100px;padding:5px;font-size:19px;line-height:1.05}
+#app>.screen{height:100%;display:flex;flex-direction:column;padding:12px 14px;font-size:20px;line-height:1.1}
+.screen>*{flex-shrink:0}.screen>p{margin:6px 0}.screen h1{font-size:46px}.screen h2{font-size:34px}
+.screen #street{width:calc(100% + 28px);margin:-12px -14px 8px;height:min(25vh,230px);height:min(25dvh,230px)}
+.screen>.slip{flex:0 1 auto;min-height:56px;overflow:auto;margin-top:6px;padding:8px}
+.screen button{margin-top:8px;padding:6px;font-size:24px}.verdict{font-size:44px;margin:4px 0;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -182,7 +195,7 @@ function hero(){queue=Array.from({length:10},make);return `<svg id="street" view
 function home(){bag=[];day=0;vibe=60;sound=0;show(`${hero()}<h1>Un/Sound<br>Bounce</h1><p>You’re on the door at Sin City, Swansea. Seven nights. Let the right crowd in.</p><div class="slip">Check the card, the clothes and the behaviour. Then stamp them in or knock them back. Let in the wrong people and the vibe dies. Turn away too many and the place is dead.</div><button onclick="brief()">Start your shift</button><p><small>Unofficial fan-made game. All punters are made up.</small></p>`)}
 function brief(){show(`${hero()}<h2>${DAYS[day]} ${d2s(today())}</h2><p>${day==3||day==5?'One of the busiest nights of the week.':'Vibe: '+vibe+'%'}</p><div class="slip">Big G says: ${NEWS[day]}</div><p>${SIZE[day]} in the queue. Doors shut at 3am.</p><button onclick="start()">Open the doors</button>`)}
 function start(){
- initAudio();events=[2,SIZE[day]-2];queue=Array.from({length:SIZE[day]},make);i=0;paused=false;
+ initAudio();events=[2,SIZE[day]-2];do queue=Array.from({length:SIZE[day]},make);while(queue.filter(x=>!x.bad).length<3);i=0;paused=false;
  stats={in:0,wrongIn:0,wrongOut:0,log:[]};left=SIZE[day]*16;
  app.innerHTML=`<div class="bar"><span>${DAYS[day]} ${d2s(today())}</span><span id="clock"></span><span id="count"></span><button onclick="mute(this)">Sound: ${muted?'off':'on'}</button></div>
  <svg id="street" viewBox="0 -45 400 235" role="img" aria-label="Sin City frontage with the queue outside">${street()}</svg>
@@ -222,7 +235,7 @@ function end(){
  const good=queue.filter(x=>!x.bad).length,allow=SIZE[day]>=12?2:1,why=[];
  if(stats.wrongIn>allow)why.push('Wrong crowd. Trouble on the dance floor.');
  if(stats.in>good+allow)why.push('Too many in. It’s rammed and sweaty.');
- if(stats.in<good-allow)why.push('Not enough in. The dance floor is dead.');
+ if(!stats.in||stats.in<good-allow)why.push('Not enough in. The dance floor is dead.');
  if(stats.wrongIn+stats.wrongOut>allow+1&&!why.length)why.push('Too many bad calls at the door.');
  const ok=!why.length;if(ok)sound++;
  sfx[ok?'good':'bad']();
