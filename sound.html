@@ -61,6 +61,8 @@ html,body{height:100%}#app{height:100%;display:flex;flex-direction:column;overfl
 .screen #street{width:calc(100% + 28px);margin:-12px -14px 8px;height:min(42vh,290px);height:min(42dvh,290px);flex:0 1 auto;min-height:150px}
 .screen>.slip{flex:0 1 auto;min-height:56px;overflow:auto;margin-top:6px;padding:8px}
 .screen button{margin-top:8px;padding:6px;font-size:24px}.verdict{font-size:44px;margin:4px 0;align-self:flex-start}
+.brand{display:flex;align-items:center;justify-content:space-between}.brand svg{width:66px}
+.brand h1{color:#f25c62}
 </style>
 </head>
 <body>
@@ -87,9 +89,9 @@ const DRUNK=['Shhh’occifer… I’ve had TWO.','I love you, mun. I love this w
 const ANGRY=['Hurry up or I’ll have you!','You what? Say that again!','Do you know who my father is?!'];
 let day=0,vibe=60,sound=0,queue,i,p,stats,left,timer,paused;
 
-const EXTRA={bottle:['“This? It’s only squash, honest.”','Bringing in a glass bottle'],cone:['“Meet Colin. He’s with me.”','Carrying a traffic cone'],chips:['“I’ll eat them on the dance floor.”','Bringing in food'],sick:['“I’m grand. Just need to… hurp.”','Too ill to come in'],bribe:['“Here’s twenty quid. You never saw me.”','Tried to bribe you'],kebab:['“Doner leave me out here, butt.”','Bringing in food'],pizza:['“There’s only two slices left!”','Bringing in food'],burger:['“It’s basically finished.”','Bringing in food'],curry:['“Half rice, half chips. Want some?”','Bringing in food']};
+const EXTRA={penguin:['“Noot evening. I’m in a tux, aren’t I?”','Wearing a penguin mask'],sheep:['“Baa. I mean, alright?”','Wearing a sheep mask'],horse:['“Why the long face? Heard it, butt.”','Wearing a horse mask'],sign:['“Found it. It’s basically mine now.”','Carrying a road sign'],gull:['“This is Gully. He’s my plus one.”','Bringing in a seagull'],hooch:['“Hooch is basically pop, mun.”','Bringing in Hooch'],cider:['“It’s apple juice. Fizzy, like.”','Bringing in cider'],vodka:['“That’s water. Spicy water.”','Bringing in vodka'],cans:['“Just a few tinnies for the queue.”','Bringing in cans of lager'],bottle:['“This? It’s only squash, honest.”','Bringing in a glass bottle'],cone:['“Meet Colin. He’s with me.”','Carrying a traffic cone'],chips:['“I’ll eat them on the dance floor.”','Bringing in food'],sick:['“I’m grand. Just need to… hurp.”','Too ill to come in'],bribe:['“Here’s twenty quid. You never saw me.”','Tried to bribe you'],kebab:['“Doner leave me out here, butt.”','Bringing in food'],pizza:['“There’s only two slices left!”','Bringing in food'],burger:['“It’s basically finished.”','Bringing in food'],curry:['“Half rice, half chips. Want some?”','Bringing in food']};
 for(const k in EXTRA)EXTRA[k][0]=EXTRA[k][0].slice(1,-1);
-const PROP={kebab:'<path fill="#c9a063" stroke="#000" d="M66 98h28l-10 34h-8z"/><path fill="#7a3f22" d="M68 90h24v10H68z"/><path fill="#5cae3c" d="M70 86h8v8h-8zM84 88h8v8h-8z"/>',pizza:'<path fill="#f4c542" stroke="#000" d="M62 92h36l-18 40z"/><path fill="#c0392b" d="M72 97h8v8h-8zM84 100h7v7h-7zM76 112h7v7h-7z"/>',burger:'<path fill="#d89545" stroke="#000" d="M64 96h32v10H64zM64 118h32v9H64z"/><path fill="#5cae3c" d="M62 106h36v5H62z"/><path fill="#6b3420" d="M64 111h32v7H64z"/>',curry:'<path fill="#eee" stroke="#000" d="M60 104h38v22H60z"/><path fill="#c98a1b" d="M63 98h16v12H63z"/><path fill="#f5d060" d="M81 90h5v18h-5zM89 94h5v14h-5z"/>',bottle:'<path fill="#2f8f4a" stroke="#000" d="M75 92h6v10h5v30H70v-30h5z"/><path fill="#eee" d="M71 110h14v9H71z"/>',cone:'<path fill="#f26a1b" stroke="#000" d="M78 70h8l12 62H66z"/><path fill="#fff" d="M74 92h16l2 11H72zM64 130h36v8H64z"/>',chips:'<path fill="#f5d060" d="M68 90h5v18h-5zM76 85h5v23h-5zM84 92h5v16h-5z"/><path fill="#fff" stroke="#000" d="M64 104h30l-5 22H69z"/>',sick:'<path fill="#5cb338" opacity=".6" d="M34 16h32v30H34z"/><path fill="#9bd148" d="M46 42h8v20h-8z"/>',bribe:'<path fill="#9b6fc0" stroke="#000" d="M62 98h36v20H62z"/><text x="80" y="113" text-anchor="middle" font-size="14" fill="#fff">£20</text>'};
+const PROP={penguin:'<path fill="#15161c" stroke="#000" d="M34 10h32v40H34z"/><path fill="#fff" d="M38 20h24v28H38z"/><path fill="#000" d="M42 26h5v5h-5zM53 26h5v5h-5z"/><path fill="#f5a623" d="M43 34h14l-7 10z"/>',sheep:'<path fill="#f4f1e6" stroke="#000" d="M32 8h8V3h20v5h8v42H32z"/><path fill="#3a3335" d="M40 20h20v28H40zM22 20h12v8H22zM66 20h12v8H66z"/><path fill="#fff" d="M43 27h5v5h-5zM52 27h5v5h-5z"/>',horse:'<path fill="#8a5530" stroke="#000" d="M36 14l-2-14 10 10h12L66 0l-2 14v24l-5 22H41l-5-22z"/><path fill="#2a1a10" d="M46 8h8v30h-8zM43 50h4v5h-4zM53 50h4v5h-4z"/><path fill="#fff" d="M38 24h6v5h-6zM56 24h6v5h-6z"/>',sign:'<path fill="#777" d="M79 100h5v70h-5z"/><path fill="#fff" stroke="#c0261f" stroke-width="6" d="M81 58l19 36H62z"/><path fill="#000" d="M79 72h5v11h-5zM79 85h5v5h-5z"/>',gull:'<path fill="#fff" stroke="#000" d="M62 100h20v-18h14v16l-6 4v18l-10 8H66l-12-6z"/><path fill="#f5a623" d="M96 88h10v6H96zM68 128h4v10h-4zM80 128h4v10h-4z"/><path fill="#8b95a1" d="M62 106h22v12H66z"/><path fill="#000" d="M88 86h4v4h-4z"/>',hooch:'<path fill="#f4e04d" stroke="#000" d="M75 90h8v12l6 6v30H69v-30l6-6z"/><text x="79" y="124" text-anchor="middle" font-size="8" font-weight="bold" fill="#000">HOOCH</text>',cider:'<path fill="#b5651d" stroke="#000" d="M73 82h10v14l8 8v40H65v-40l8-8z"/><path fill="#7ac142" d="M65 114h26v14H65z"/>',vodka:'<path fill="#e8f6ff" stroke="#000" d="M74 88h8v14h8v38H66v-38h8z"/><path fill="#c0261f" d="M66 112h24v12H66z"/>',cans:'<path fill="#c9a227" stroke="#000" d="M62 106h12v26H62zM75 106h12v26H75zM88 106h12v26H88z"/><path fill="#ddd" d="M62 106h12v4H62zM75 106h12v4H75zM88 106h12v4H88z"/>',kebab:'<path fill="#c9a063" stroke="#000" d="M66 98h28l-10 34h-8z"/><path fill="#7a3f22" d="M68 90h24v10H68z"/><path fill="#5cae3c" d="M70 86h8v8h-8zM84 88h8v8h-8z"/>',pizza:'<path fill="#f4c542" stroke="#000" d="M62 92h36l-18 40z"/><path fill="#c0392b" d="M72 97h8v8h-8zM84 100h7v7h-7zM76 112h7v7h-7z"/>',burger:'<path fill="#d89545" stroke="#000" d="M64 96h32v10H64zM64 118h32v9H64z"/><path fill="#5cae3c" d="M62 106h36v5H62z"/><path fill="#6b3420" d="M64 111h32v7H64z"/>',curry:'<path fill="#eee" stroke="#000" d="M60 104h38v22H60z"/><path fill="#c98a1b" d="M63 98h16v12H63z"/><path fill="#f5d060" d="M81 90h5v18h-5zM89 94h5v14h-5z"/>',bottle:'<path fill="#2f8f4a" stroke="#000" d="M75 92h6v10h5v30H70v-30h5z"/><path fill="#eee" d="M71 110h14v9H71z"/>',cone:'<path fill="#f26a1b" stroke="#000" d="M78 70h8l12 62H66z"/><path fill="#fff" d="M74 92h16l2 11H72zM64 130h36v8H64z"/>',chips:'<path fill="#f5d060" d="M68 90h5v18h-5zM76 85h5v23h-5zM84 92h5v16h-5z"/><path fill="#fff" stroke="#000" d="M64 104h30l-5 22H69z"/>',sick:'<path fill="#5cb338" opacity=".6" d="M34 16h32v30H34z"/><path fill="#9bd148" d="M46 42h8v20h-8z"/>',bribe:'<path fill="#9b6fc0" stroke="#000" d="M62 98h36v20H62z"/><text x="80" y="113" text-anchor="middle" font-size="14" fill="#fff">£20</text>'};
 const EVENTS=[['A regular says his mate’s holding his coat inside. “Two minutes, butt?”',['Let him nip in',-5,'He never comes back out. The queue noticed.'],['Rules are rules',4,'He grumbles, but the queue respects it.']],
 ['A lass at the front has lost her friends and her phone’s dead.',['Lend her your phone',6,'Her friends come and find her. Sound of you.'],['Not your problem',-6,'She’s left in tears. People saw that.']],
 ['A hen party offers you a feather boa to skip the queue.',['Wear it, they queue',5,'You look fabulous and the queue stays happy.'],['Wave them through',-7,'The queue boos you.']],
@@ -108,8 +110,34 @@ const EVENTS=[['A regular says his mate’s holding his coat inside. “Two minu
 ['A group asks for a photo with you.',['Quick one, eyes on the door',3,'Great photo. They tag the club.'],['Do a full photoshoot',-5,'The queue stops moving. Big G notices.']],
 ['Big G reckons you look knackered and offers to cover.',['“I’m sound, boss”',4,'Big G nods. High praise.'],['Take a long break',-5,'You come back to chaos.']],
 ['A wheelchair user finds the ramp blocked by the queue.',['Clear the way',7,'Smooth entry. Good work.'],['Ask them to wait',-10,'Big G is not having that.']]];
-let events=[],bag=[],ev;
-function encounter(){if(!bag.length)bag=[...EVENTS].sort(()=>Math.random()-.5);ev=bag.pop();sfx.chat();popup(`<div class="slip"><h2>Hang on</h2><p>${ev[0]}</p></div><button onclick="choose(1)">${ev[1][0]}</button><button onclick="choose(2)">${ev[2][0]}</button>`)}
+let events=[],ev,bag=[];try{bag=JSON.parse(localStorage.getItem('ub-bag'))||[]}catch(e){}
+[['The smoke machine inside has set off the fire alarm.','Hold the queue',5,'False alarm. Nobody rushed in.','Carry on letting them in',-7,'Big G has to push everyone back out.'],
+['A lad is selling “guest list” wristbands to the queue.','Stop him',6,'They’re from a water park. Good save.','Ignore it',-6,'Twenty angry people arrive at the door.'],
+['Your nan has turned up with a flask and sandwiches.','Quick cwtch, then back to work',5,'The queue melts. So do you.','Pretend you don’t know her',-6,'She tells the whole queue your nickname.'],
+['A lass has snapped a heel on the chequered steps.','Get the first aid kit',6,'Patched up and grateful.','Tell her to hop it',-7,'She does, loudly, telling everyone.'],
+['The toilet queue has spilled out to the door.','Radio Big G',4,'Big G sorts it with a mop and a glare.','Not my department',-5,'It becomes everyone’s department.'],
+['A lad in a onesie wants you to hold his goldfish.','Refuse him and the fish',4,'He takes Trevor home. Sensible.','Hold the fish',-4,'You can’t stamp anything with a fish in your hand.'],
+['Someone in the queue starts a sing-song.','Let it ring out',5,'The whole street joins in.','Shush them',-4,'You are booed in perfect harmony.'],
+['A fella asks you to settle a row: is Gower better than Mumbles?','“Both lush, butt”',4,'Diplomacy wins.','Pick a side',-5,'Half the queue turns on you.'],
+['Big G’s car alarm is going off round the corner.','Radio him',4,'He sorts it. You never left the door.','Go and look',-6,'Four lads slip in while you’re gone.'],
+['A lad is climbing the drainpipe to get in upstairs.','Talk him down',6,'He comes down sheepish.','Cheer him on',-9,'Big G catches him. And you.'],
+['The DJ has forgotten his USB and can’t prove who he is.','Check with Big G',5,'Big G vouches. The music is saved.','Send him home',-8,'Silence on the dance floor.'],
+['A couple are having a domestic over a taxi fare.','Calmly separate them',5,'They make up by the bin.','Take bets',-7,'Big G is not amused.'],
+['A lad offers you a chip from his tray.','“Not on shift, cheers”',3,'Professional. Painful, but professional.','Have just one',-4,'A gull has the rest and chaos follows.'],
+['A foam finger is being waved in people’s faces.','Confiscate it',4,'Peace returns.','Borrow it to point with',-4,'Big G asks what you think you’re doing.'],
+['A tourist asks you the way to the beach at midnight.','Point them the right way',4,'They leave you a lovely review.','Send them up Townhill',-5,'Their mates in the queue hear about it.'],
+['A birthday girl’s balloon is stuck on the canopy.','Get it down',6,'Big cheer. Lush move.','Leave it',-3,'Tears before midnight.'],
+['A man with a clipboard says he’s inspecting the queue.','Ask for his badge',5,'He has none. Off he pops.','Let him carry on',-5,'He was flogging raffle tickets.'],
+['The rope barrier has toppled and the queue is surging.','Hold the line',6,'Order restored.','Step aside',-10,'Big G wades in shouting.'],
+['Big G asks if you’ve been counting heads.','Give him the honest number',4,'“Tidy,” says Big G.','Make one up',-6,'He counts himself. You were miles out.'],
+['A lad is crying because his team lost.','Offer a kind word',5,'He perks up and behaves all night.','Laugh',-7,'It gets heated quickly.'],
+['Someone has been sick on the ramp.','Cone it off and radio in',5,'Nobody slips.','Hope nobody notices',-8,'Somebody notices with their shoes.'],
+['A lass asks you to watch her coat while she gets cash.','Point her to the cloakroom',3,'Coat safe, door covered.','Wear the coat',-3,'Nice fit. Very confusing for punters.'],
+['A rival bouncer from down the road wants a gossip.','Keep it brief',3,'You stay sharp.','Have a proper natter',-6,'The queue has doubled and is grumbling.'],
+['A power cut kills the marquee lights.','Keep everyone calm',6,'Lights return to applause.','Shout “Run!”',-12,'Why would you do that?']
+].forEach(([t,a,av,ao,b,bv,bo])=>EVENTS.push([t,[a,av,ao],[b,bv,bo]]));
+function encounter(){if(!bag.length)bag=EVENTS.map((_,k)=>k).sort(()=>Math.random()-.5);ev=EVENTS[bag.pop()];try{localStorage.setItem('ub-bag',JSON.stringify(bag))}catch(e){}
+ sfx.chat();popup(`<div class="slip"><h2>Hang on</h2><p>${ev[0]}</p></div>`+(Math.random()<.5?[1,2]:[2,1]).map(n=>`<button onclick="choose(${n})">${ev[n][0]}</button>`).join(''))}
 function choose(n){const [,v,out]=ev[n];vibe=Math.max(0,Math.min(100,vibe+v));popup(`<div class="slip"><p>${out}</p><p>Club vibe ${v>0?'+':''}${v}%</p></div><button onclick="shut()">Back to the door</button>`)}
 const face=()=>({s:pick(SKIN),h:pick(HAIR),st:pick([0,1,2,3]),g:Math.random()<.25,w:pick([24,28,32])});
 function head(f){const x=50-f.w/2;return `<rect x="${x}" y="14" width="${f.w}" height="32" fill="${f.s}"/>
@@ -117,7 +145,7 @@ ${[`<path d="M${x-2} 10h${f.w+4}v10H${x-2}z"/>`,`<path d="M${x-6} 10h${f.w+12}v4
 <path fill="#111" d="M41 26h5v5h-5zM54 26h5v5h-5zM44 39h12v2H44z"/>${f.g?'<path fill="none" stroke="#111" stroke-width="2" d="M37 23h11v10H37zM52 23h11v10H52zM48 27h4"/>':''}`}
 function body([t,,c],f){
  if(t=='dino')return `<path fill="${c}" stroke="#000" stroke-width="2" d="M22 8h56v40h-8v20h18v80H70v32H56v-24H44v24H30v-32H12V68h18V48h-8z"/><g transform="translate(20 20) scale(.6)">${head(f)}</g>`;
- const legs=t=='dress'?f.s:t=='track'?c:t=='slide'?f.s:'#2d3748';
+ const legs=t=='suit'?'#0b0b0d':t=='dress'?f.s:t=='track'?c:t=='slide'?f.s:'#2d3748';
  return `<path fill="${legs}" d="M33 110h14v62H33zM53 110h14v62H53z"/><path fill="${c}" d="M28 48h44v${t=='dress'?86:66}H28z"/><path fill="${f.s}" d="M18 52h9v54h-9zM73 52h9v54h-9z"/><path fill="${c}" d="M18 50h10v${t=='track'?50:24}H18zM72 50h10v${t=='track'?50:24}H72z"/>
 ${t=='track'?'<path stroke="#fff" stroke-width="3" fill="none" d="M20 50v50M80 50v50M36 112v58M64 112v58"/>':''}
 ${t=='footy'?'<path fill="#eee" d="M34 48h7v66h-7zM59 48h7v66h-7z"/><text x="50" y="86" text-anchor="middle" font-size="22" fill="#fc3">9</text>':''}
@@ -132,10 +160,11 @@ function make(){
  const o={f,name,photo:f,dob:new Date(2026-19-(Math.random()*14|0),Math.random()*12|0,1+(Math.random()*27|0)),exp:new Date(2027+(Math.random()*4|0),3,12),fit:pick(FINE),mood:'ok',say:pick(OK),bad:null};
  if(BANNED.includes(name)&&day>=5)o.bad='Barred: '+name;
  else if(BANNED.includes(name))o.name=name.split(' ')[0]+' Hopkins';
+ if(!o.bad&&Math.random()<.05){o.vip=pick(['#ff8c1a','#35d04a','#ffe226']);o.fit=['suit','smart suit and coloured sunglasses','#0b0b0d'];o.say='Orite shagger, don’t you recognise me? I’m in Boys at Heart.';o.name={'#35d04a':'Cameron Jenkins','#ff8c1a':'Joel Giuffrida','#ffe226':'Sam Martin'}[o.vip];o.f=o.photo={...f,h:'#6b3a1e',st:pick([0,1,2]),g:false};o.dob=new Date(1994,0,1+(Math.random()*730|0));return o}
  if(!o.bad&&Math.random()<.5){
-  const opts=['age','expired','noid','bottle','cone','chips','sick','bribe'];
+  const opts=['age','expired','noid','bottle','cone','chips','sick','bribe','mask'];
   if(day>0)opts.push('photo','photo');if(day>1)opts.push('fit','fit','fit');if(day>2)opts.push('drunk','angry','drunk');if(day>3)opts.push('fake','fake');if(day>4)opts.push('ban','ban');
-  let k=pick(opts);if(k=='chips')k=pick(['chips','kebab','pizza','burger','curry']);
+  let k=pick(opts);if(k=='cone')k=pick(['cone','sign','gull']);if(k=='bottle')k=pick(['bottle','hooch','cider','vodka','cans']);if(k=='mask')k=pick(['penguin','sheep','horse']);if(k=='chips')k=pick(['chips','kebab','pizza','burger','curry']);
   if(EXTRA[k]){o.prop=k;[o.say,o.bad]=EXTRA[k]}
   if(k=='age'){o.dob=new Date(2008,t.getMonth(),t.getDate()+1+(Math.random()*60|0));o.bad='Under 18'}
   if(k=='expired'){o.exp=new Date(2026,Math.random()*9|0,3);o.bad='Expired ID'}
@@ -163,7 +192,7 @@ const box=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill=
 const many=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join('');
 const words=(x,y,t,c,s=13)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-family="Jersey 10,monospace" font-size="${s}">${t}</text>`;
 const spot=k=>`translate(${108+k*20}px,150px)`;
-function mini(q,k){const c=q.fit[2];return `<g id="m${k}" style="transform:${spot(k)}"><g class="${['bob','sway2','hop','bob','sway2'][k%5]}" style="animation-delay:-${(Math.random()*4).toFixed(1)}s">${k%3==1?box(13,6,3,11,q.f.s):''}${k%4==2?box(14,14,4,6,'#bfe8ff'):''}${box(2,10,12,17,c)}${box(3,27,4,10,q.fit[0]=='dino'?c:'#1d222c')}${box(9,27,4,10,q.fit[0]=='dino'?c:'#1d222c')}${box(3,0,10,10,q.f.s)}${box(2,-2,12,4,q.f.h)}</g></g>`}
+function mini(q,k){const c=q.fit[2];return `<g id="m${k}" style="transform:${spot(k)}"><g class="${['bob','sway2','hop','bob','sway2'][k%5]}" style="animation-delay:-${(Math.random()*4).toFixed(1)}s">${k%3==1?box(13,6,3,11,q.f.s):''}${k%4==2?box(14,14,4,6,'#bfe8ff'):''}${box(2,10,12,17,c)}${box(3,27,4,10,q.fit[0]=='dino'?c:q.vip?'#0b0b0d':'#1d222c')}${box(9,27,4,10,q.fit[0]=='dino'?c:q.vip?'#0b0b0d':'#1d222c')}${box(3,0,10,10,q.f.s)}${box(2,-2,12,4,q.f.h)}</g></g>`}
 let gulls=false;
 function sky(){const d=Math.max(1-left/(SIZE[day]*16),i/SIZE[day]),t=Math.max(0,Math.min(1,(d-.45)/.5));
  const mix=(a,b,n)=>`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*n))})`;
@@ -192,22 +221,23 @@ function line(){queue.forEach((q,k)=>{if(k>=i){const m=$('#m'+k);m.style.transfo
 function leave(k,ok){const m=$('#m'+k);m.style.transform=ok?'translate(42px,108px)':'translate(-30px,152px)';m.style.opacity=0}
 function show(html){clearInterval(timer);clearInterval(beat);modal.style.display='none';app.innerHTML=`<div class="screen">${html}</div>`;scrollTo(0,0)}
 function hero(){queue=Array.from({length:10},make);return `<svg id="street" viewBox="14 -40 320 230" role="img" aria-label="Sin City at night">${street()}</svg>`}
-function home(){bag=[];day=0;vibe=60;sound=0;show(`${hero()}<h1>Un/Sound<br>Bounce</h1><p>You’re on the door at Sin City, Swansea. Seven nights. Let the right crowd in.</p><div class="slip">Check the card, the clothes and the behaviour. Then stamp them in or knock them back. Let in the wrong people and the vibe dies. Turn away too many and the place is dead.</div><button onclick="brief()">Start your shift</button>`)}
+function home(){day=0;vibe=60;sound=0;show(`${hero()}<div class="brand"><h1>Un/<span style="color:#7fd05a">Sound</span><br>Bounce</h1><svg viewBox="0 0 40 48" role="img" aria-label="Velvet rope barrier"><path fill="none" stroke="#e6dfcc" stroke-width="5" d="M8 12Q20 32 32 12"/><path fill="#f25c62" d="M6 10h4v32H6zM30 10h4v32h-4zM2 42h12v4H2zM26 42h12v4H26z"/><circle cx="8" cy="8" r="4" fill="#f25c62"/><circle cx="32" cy="8" r="4" fill="#f25c62"/></svg></div><p>You’re on the door at Sin City, Swansea. Seven nights. Let the right crowd in.</p><div class="slip">Check the card, the clothes and the behaviour. Then stamp them in or knock them back. Let in the wrong people and the vibe dies. Turn away too many and the place is dead.</div><button onclick="brief()">Start your shift</button>`)}
 function brief(){show(`${hero()}<h2>${DAYS[day]} ${d2s(today())}</h2><p>${day==3||day==5?'One of the busiest nights of the week.':'Vibe: '+vibe+'%'}</p><div class="slip">Big G says: ${NEWS[day]}</div><p>${SIZE[day]} in the queue. Doors shut at 3am.</p><button onclick="start()">Open the doors</button>`)}
+const lineup=()=>{const q=[];while(q.length<SIZE[day]){const o=make();if(!o.prop||o.prop=='sick'||o.prop=='bribe'||!q.some(x=>x.prop==o.prop))if(!(o.vip&&q.some(x=>x.vip)))q.push(o)}return q};
 function start(){
- initAudio();events=[2,SIZE[day]-2];do queue=Array.from({length:SIZE[day]},make);while(queue.filter(x=>!x.bad).length<3);i=0;paused=false;
+ initAudio();events=[2,SIZE[day]-2];do queue=lineup();while(queue.filter(x=>!x.bad).length<3);i=0;paused=false;
  stats={in:0,wrongIn:0,wrongOut:0,log:[]};left=SIZE[day]*16;
  app.innerHTML=`<div class="bar"><span>${DAYS[day]} ${d2s(today())}</span><span id="clock"></span><span id="count"></span><button onclick="mute(this)">Sound: ${muted?'off':'on'}</button></div>
  <svg id="street" viewBox="0 -45 400 235" role="img" aria-label="Sin City frontage with the queue outside">${street()}</svg>
  <div class="window"><div class="queue" id="q"></div><div id="who"></div></div>
  <div class="say" id="say" aria-live="polite"></div>
- <div class="desk"><div class="id" id="id"></div><div class="row"><button onclick="chat()">Have a chat</button><button onclick="rules()">Rulebook</button></div><div class="row"><button class="stamp no" onclick="judge(false)">KNOCK BACK</button><button class="stamp in" onclick="judge(true)">LET IN</button></div></div>`;
+ <div class="desk"><div class="id" id="id"></div><div class="row"><button onclick="chat()">Have a chat</button><button onclick="rules()">Rulebook</button></div><div class="row"><button class="stamp no" onclick="judge(false)">KNOCK BACK</button><button id="go" class="stamp in" onclick="judge(true)">LET IN</button></div></div>`;
  next();tick();music();clearInterval(timer);timer=setInterval(()=>{if(!paused){left--;tick();if(left<=0)end()}},1000);
 }
 function tick(){const m=Math.round((1-left/(SIZE[day]*16))*300),h=(22+(m/60|0))%24;$('#clock').textContent=String(h).padStart(2,'0')+':'+String(m%60).padStart(2,'0');sky()}
 function next(){
- p=queue[i];line();sky();if(sfx[p.mood])sfx[p.mood]();$('#count').textContent='Inside: '+stats.in;$('#q').textContent='Queue: '+(queue.length-i-1);
- $('#who').innerHTML=`<svg id="punter" class="${p.mood=='drunk'?'sway':''}" viewBox="0 0 100 180" role="img" aria-label="Punter wearing ${p.fit[1]}. ${p.prop?EXTRA[p.prop][1]:''}">${body(p.fit,p.f)}${p.mood=='angry'?'<path stroke="#e33" stroke-width="4" d="M39 19l9 5M61 19l-9 5M76 8l12-6M78 18h14"/>':''}${PROP[p.prop]||''}</svg>`;
+ p=queue[i];$('#go').textContent=p.vip?'★ FAST TRACK':'LET IN';line();sky();if(sfx[p.mood])sfx[p.mood]();$('#count').textContent='Inside: '+stats.in;$('#q').textContent='Queue: '+(queue.length-i-1);
+ $('#who').innerHTML=`<svg id="punter" class="${p.mood=='drunk'?'sway':''}" viewBox="0 0 100 180" role="img" aria-label="Punter wearing ${p.fit[1]}. ${p.prop?EXTRA[p.prop][1]:''}">${body(p.fit,p.f)}${p.mood=='angry'?'<path stroke="#e33" stroke-width="4" d="M39 19l9 5M61 19l-9 5M76 8l12-6M78 18h14"/>':''}${PROP[p.prop]||''}${p.vip?`<path fill="#fff" d="M43 48h14l-7 22z"/><path fill="${p.vip}" stroke="#000" stroke-width=".7" d="M48 50h4l1 16-3 4-3-4z"/><path fill="${p.vip}" stroke="#000" stroke-width="1.5" d="M37 23h12v10H37zM51 23h12v10H51z"/><path stroke="#000" stroke-width="2" d="M49 26h2"/>`:''}</svg>`;
  $('#say').textContent='“'+p.say+'”';if(events.includes(i))encounter();
  $('#id').className='id'+(p.fake?' fake':'');
  $('#id').innerHTML=p.noid?'<p>No card handed over.</p>':`<svg viewBox="20 0 60 62">${head(p.photo)}<path fill="#444" d="M28 50h44v12H28z"/></svg><div>${p.fake?'<b class="dud">CYMRO proof of age</b><small>Novelty card. No hologram.</small><br>':'<b>CYMRU proof of age <i class="holo">★ CYMRU</i></b>'}${p.name}<br>Born ${d2s(p.dob)}<br>Expires ${d2s(p.exp)}</div>`;
@@ -220,13 +250,14 @@ function chat(){sfx.chat();const m=p.mood;if(!deck[m]||!deck[m].length)deck[m]=[
 function popup(html){paused=true;modal.innerHTML=`<div>${html}</div>`;modal.style.display='grid'}
 function shut(){paused=false;modal.style.display='none'}
 function rules(){const r=['18 or over, born on or before '+d2s(new Date(2008,9,5+day)),'ID in date','Photo matches face','No tracksuits, sliders, football shirts or fancy dress','Nobody drunk or aggressive','Real cards are cream with a shiny hologram. Fakes are pink, say CYMRO and have none','Barred: '+BANNED.join(', ')];
- const n=[2,3,4,5,6,7,7][day];popup(`<div class="slip"><h2>Rulebook</h2><ul>${r.slice(0,n).concat('No outside drink, food or street furniture','Nobody who’s ill','Never take a bribe').map(x=>`<li>${x}</li>`).join('')}</ul></div><button onclick="shut()">Back to the door</button>`)}
+ const n=[2,3,4,5,6,7,7][day];popup(`<div class="slip"><h2>Rulebook</h2><ul>${r.slice(0,n).concat('No outside drink, food, street furniture or wildlife','Nobody who’s ill','No animal masks','Boys at Heart (smart suit with orange, green or yellow shades): fast track them','Never take a bribe').map(x=>`<li>${x}</li>`).join('')}</ul></div><button onclick="shut()">Back to the door</button>`)}
 function judge(ok){
  let msg='';sfx[ok?'in':'no']();leave(i,ok);
  if(ok){stats.in++;if(p.bad){stats.wrongIn++;msg='You let in someone you shouldn’t have. '+p.bad+'.'}}
  else if(!p.bad){stats.wrongOut++;msg='You knocked back a sound punter. Nothing was wrong.'}
  if(msg)stats.log.push(p.name+': '+msg);
  i++;const done=i>=queue.length;
+ if(p.vip){vibe=Math.max(0,Math.min(100,vibe+(ok?10:-15)));ok?sfx.good():sfx.warn();popup(`<div class="slip"><h2>${ok?'★ Showbiz royalty ★':'Big G is livid'}</h2><p>${ok?'Red carpet out, rope lifted, queue screaming. Big G carries their coats himself. Club vibe +10%':'You knocked back Boys at Heart! Club vibe -15%'}</p></div><button onclick="shut();${done?'end()':'next()'}">Carry on</button>`);return}
  if(msg)sfx.warn();
  if(msg)popup(`<div class="slip"><h2>Big G’s warning</h2><p>${msg}</p></div><button onclick="shut();${done?'end()':'next()'}">Carry on</button>`);
  else done?end():next();
